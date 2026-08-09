@@ -1,3 +1,4 @@
+// no longer needed since I am fetching data from pgsql
 export const books = [
   {
     id: "1",

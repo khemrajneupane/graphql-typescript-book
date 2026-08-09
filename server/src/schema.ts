@@ -4,7 +4,7 @@ export const typeDefs = `#graphql
     title: String!
     author: String!
     year: Int!
-    isRead: Boolean!
+    is_read: Boolean!
   }
 
   type Query {
