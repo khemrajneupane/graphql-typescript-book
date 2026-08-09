@@ -1,12 +1,26 @@
+import AddBook from "./components/AddBook";
 import BookList from "./components/BookList";
+import "./App.css";
 
 function App() {
   return (
-    <main>
-      <h1>My Book Library</h1>
+    <div className="app">
+      <header className="app-header">
+        <div>
+          <p className="eyebrow">MY LIBRARY</p>
+          <h1>Book Collection</h1>
+          <p className="subtitle">
+            Keep track of the books you want to read and the ones you've already
+            finished.
+          </p>
+        </div>
+      </header>
 
-      <BookList />
-    </main>
+      <main className="container">
+        <AddBook />
+        <BookList />
+      </main>
+    </div>
   );
 }
 

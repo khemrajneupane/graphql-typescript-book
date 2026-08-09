@@ -14,9 +14,15 @@ import type { TypedDocumentNode as DocumentNode } from '@graphql-typed-document-
  * Learn more about it here: https://the-guild.dev/graphql/codegen/plugins/presets/preset-client#reducing-bundle-size
  */
 type Documents = {
+    "\n  mutation AddBook($title: String!, $author: String!, $year: Int!) {\n    addBook(title: $title, author: $author, year: $year) {\n      id\n      title\n      author\n      year\n      is_read\n    }\n  }\n": typeof types.AddBookDocument,
+    "\n  mutation UpdateBook(\n    $id: ID!\n    $title: String\n    $author: String\n    $year: Int\n    $is_read: Boolean\n  ) {\n    updateBook(\n      id: $id\n      title: $title\n      author: $author\n      year: $year\n      is_read: $is_read\n    ) {\n      id\n      title\n      author\n      year\n      is_read\n    }\n  }\n": typeof types.UpdateBookDocument,
+    "\n  mutation DeleteBook($id: ID!) {\n    deleteBook(id: $id)\n  }\n": typeof types.DeleteBookDocument,
     "\n  query GetBooks {\n    books {\n      id\n      title\n      author\n      year\n      is_read\n    }\n  }\n": typeof types.GetBooksDocument,
 };
 const documents: Documents = {
+    "\n  mutation AddBook($title: String!, $author: String!, $year: Int!) {\n    addBook(title: $title, author: $author, year: $year) {\n      id\n      title\n      author\n      year\n      is_read\n    }\n  }\n": types.AddBookDocument,
+    "\n  mutation UpdateBook(\n    $id: ID!\n    $title: String\n    $author: String\n    $year: Int\n    $is_read: Boolean\n  ) {\n    updateBook(\n      id: $id\n      title: $title\n      author: $author\n      year: $year\n      is_read: $is_read\n    ) {\n      id\n      title\n      author\n      year\n      is_read\n    }\n  }\n": types.UpdateBookDocument,
+    "\n  mutation DeleteBook($id: ID!) {\n    deleteBook(id: $id)\n  }\n": types.DeleteBookDocument,
     "\n  query GetBooks {\n    books {\n      id\n      title\n      author\n      year\n      is_read\n    }\n  }\n": types.GetBooksDocument,
 };
 
@@ -34,6 +40,18 @@ const documents: Documents = {
  */
 export function graphql(source: string): unknown;
 
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  mutation AddBook($title: String!, $author: String!, $year: Int!) {\n    addBook(title: $title, author: $author, year: $year) {\n      id\n      title\n      author\n      year\n      is_read\n    }\n  }\n"): (typeof documents)["\n  mutation AddBook($title: String!, $author: String!, $year: Int!) {\n    addBook(title: $title, author: $author, year: $year) {\n      id\n      title\n      author\n      year\n      is_read\n    }\n  }\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  mutation UpdateBook(\n    $id: ID!\n    $title: String\n    $author: String\n    $year: Int\n    $is_read: Boolean\n  ) {\n    updateBook(\n      id: $id\n      title: $title\n      author: $author\n      year: $year\n      is_read: $is_read\n    ) {\n      id\n      title\n      author\n      year\n      is_read\n    }\n  }\n"): (typeof documents)["\n  mutation UpdateBook(\n    $id: ID!\n    $title: String\n    $author: String\n    $year: Int\n    $is_read: Boolean\n  ) {\n    updateBook(\n      id: $id\n      title: $title\n      author: $author\n      year: $year\n      is_read: $is_read\n    ) {\n      id\n      title\n      author\n      year\n      is_read\n    }\n  }\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  mutation DeleteBook($id: ID!) {\n    deleteBook(id: $id)\n  }\n"): (typeof documents)["\n  mutation DeleteBook($id: ID!) {\n    deleteBook(id: $id)\n  }\n"];
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
