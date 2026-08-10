@@ -6,7 +6,11 @@
   "scripts": {
     "dev": "node --env-file=.env ./node_modules/tsx/dist/cli.mjs src/index.ts",
     "build": "tsc",
-    "start": "node --env-file=.env dist/index.js"
+    "start": "node --env-file=.env dist/index.js",
+    "test:server": "node --env-file=.env.test ./node_modules/tsx/dist/cli.mjs src/index.ts",
+    "reset:test-db": "node --env-file=.env.test ./node_modules/tsx/dist/cli.mjs src/test/resetDb.ts",
+    "seed:test-db": "node --env-file=.env.test ./node_modules/tsx/dist/cli.mjs src/test/seedDb.ts",
+    "prepare:test-db": "npm run reset:test-db && npm run seed:test-db"
   },
   "keywords": [],
   "author": "",

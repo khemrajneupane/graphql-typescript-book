@@ -9,8 +9,10 @@ const server = new ApolloServer({
   resolvers,
 });
 
+const port = process.env.PORT ? parseInt(process.env.PORT) : 4000;
+
 const { url } = await startStandaloneServer(server, {
-  listen: { port: 4000 },
+  listen: { port },
 });
 
 console.log(`GraphQL server running at ${url}`);
